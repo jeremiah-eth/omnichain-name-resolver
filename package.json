@@ -1,0 +1,17 @@
+{
+  "name": "omnichain-name-resolver",
+  "version": "1.0.0",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.22.10"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^4.9.3",
+    "@layerzerolabs/solidity-examples": "^1.0.0",
+    "ethers": "^6.13.2",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "body-parser": "^1.20.3",
+    "cors": "^2.8.5"
+  }
+}
