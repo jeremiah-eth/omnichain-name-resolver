@@ -1,0 +1,45 @@
+   # Omnichain Name Resolver
+
+   A smart contract system for resolving `.eth` (ENS) and `.lens` (Lens Protocol) names across chains using LayerZero and CCIP-Read.
+
+   ## Features
+   - Resolves `.eth` names on Ethereum (LayerZero ID 101).
+   - Resolves `.lens` names on Polygon (LayerZero ID 137).
+   - Uses LayerZero for cross-chain resolution.
+   - Falls back to CCIP-Read for off-chain resolution.
+   - Stores resolved addresses in a mapping, accessible via `getResolvedName`.
+
+   ## Setup
+   1. Install dependencies:
+      ```bash
+      npm install
+      ```
+   2. Create `.env`:
+      ```
+      INFURA_KEY=your_infura_api_key
+      CCIP_READ_URL=http://localhost:3000/resolve
+      LAYERZERO_ENDPOINT=0x0000000000000000000000000000000000000000
+      ```
+   3. Compile contracts:
+      ```bash
+      npx hardhat compile
+      ```
+   4. Run CCIP-Read server:
+      ```bash
+      node offchain/index.js
+      ```
+   5. Run tests:
+      ```bash
+      npx hardhat test
+      ```
+
+   ## Files
+   - `contracts/OmnichainResolver.sol`: Main resolver contract.
+   - `contracts/ENSLookup.sol`: ENS resolution logic.
+   - `contracts/LensLookup.sol`: Lens Protocol resolution logic.
+   - `test/OmnichainResolver.ts`: Hardhat tests.
+   - `offchain/index.js`: CCIP-Read server.
+   - `hardhat.config.ts`: Hardhat configuration.
+
+   ## License
+   MIT
